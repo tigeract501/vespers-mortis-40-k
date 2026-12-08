@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vespers Mortis 40K | Imperial Archives</title>
+<style>
+body{background:#0b1110;color:#ddd5bd;font-family:Georgia,serif;margin:0}
+header{padding:45px 20px;text-align:center;background:#182320;border-bottom:2px solid #b69b63}
+h1{color:#d4bd85;letter-spacing:3px}
+small{color:#b6a67e;font-family:monospace}
+main{max-width:850px;margin:auto;padding:20px}
+section{border:1px solid #596157;padding:20px;margin:20px 0;background:#141c1a}
+button{background:#24302a;color:#eee2c6;border:1px solid #8c805f;padding:12px;margin:5px;cursor:pointer;font-family:inherit}
+button:hover{background:#4a503c}
+#operations button{display:block;width:100%;text-align:left}
+#story{line-height:1.8;white-space:pre-line}
+</style>
+</head>
+<body>
+<header>
+<small>ADEPTUS ADMINISTRATUM — ARCHIVE ACCESS GRANTED</small>
+<h1>VES​​PERS MORTIS 40K</h1>
+<p>IMPERIAL CAMPAIGN ARCHIVES</p>
+<small>FIRST CRUSADE — 2026</small>
+</header>
+<main>
+<section>
+<h2>First Crusade — Operations Index</h2>
+<p>Select an operation to access its historical record.</p>
+<div id="operations"></div>
+</section>
+<section>
+<small>IMPERIAL HISTORICAL RECORD</small>
+<h2 id="title"></h2>
+<p id="details"></p>
+<div id="perspectives"></div>
+<p id="story"></p>
+</section>
+</main>
+<script>
+const battles=[
+{
+name:"Battle of the Five Shrines",
+armies:["Angels Remnant","Fell Princes"],
+stories:[
+"An early engagement of the First Crusade. The full historical account will be incorporated from the original campaign chronicle.",
+"Angels Remnant after-action report awaiting archival transcription.",
+"Fell Princes after-action report awaiting archival transcription."
+]
+},
+{
+name:"The Hive Emerges",
+armies:["Garda Mortis","Tyranids"],
+stories:[
+"Imperial defenders confronted the emerging Tyranid threat. Their position was ultimately overrun.",
+"Garda Mortis defensive records await full transcription.",
+"The swarm advances. Resistance is consumed. The Hive Mind's account will reconstruct the battle from the recorded events."
+]
+},
+{
+name:"Duel at Vox Station Zeta-Nine",
+armies:["Angels Remnant","Fell Princes"],
+stories:[
+"A confrontation involving Field Marshal Halfseit and the forces of Chaos. Full details await verification.",
+"Angels Remnant after-action report awaiting archival transcription.",
+"Fell Princes after-action report awaiting archival transcription."
+]
+},
+{
+name:"OPERATION IRONCLAD",
+armies:["Gravewardens","Fell Princes"],
+stories:[
+"December 6, 2026. The final battle of the First Crusade.\n\nAs the Angels Remnant withdrew, Lord Commander Adrien Montagne and the Gravewardens held against the Fell Princes.\n\nAfter five rounds, neither side achieved uncontested victory. The Gravewardens suffered approximately 40 percent casualties; the Fell Princes approximately 15 percent.",
+"Our orders were clear: protect the withdrawal of the Angels Remnant.\n\nThough grievous casualties were sustained, the Gravewardens denied the enemy complete control of the battlefield. The defensive mission endured.",
+"The Fell Princes inflicted severe losses upon the Imperial defenders. Yet despite their surviving strength, complete control of the objectives eluded them.\n\nThe Imperials survived, but they did not defeat us."
+]
+}
+];
+const operations=document.getElementById("operations");
+const perspectives=document.getElementById("perspectives");
+function openBattle(index){
+const battle=battles[index];
+document.getElementById("title").textContent=battle.name;
+document.getElementById("details").textContent=battle.armies.join(" versus ");
+perspectives.innerHTML="";
+["Yarrick's Chronicle",...battle.armies.map(a=>a+" AAR")].forEach((name,i)=>{
+const button=document.createElement("button");
+button.textContent=name;
+button.onclick=()=>document.getElementById("story").textContent=battle.stories[i];
+perspectives.appendChild(button);
+});
+document.getElementById("story").textContent=battle.stories[0];
+}
+battles.forEach((battle,i)=>{
+const button=document.createElement("button");
+button.textContent=String(i+1).padStart(3,"0")+" — "+battle.name;
+button.onclick=()=>openBattle(i);
+operations.appendChild(button);
+});
+openBattle(3);
+</script>
+</body>
+</html>
